@@ -1,0 +1,46 @@
+/* --- Aurora background + floating blobs & motion helpers --- */
+.bg-aurora {
+  background: radial-gradient(1200px 800px at 50% 40%, #eef2ff 0%, #f8fafc 60%, #ffffff 100%);
+}
+
+.blob {
+  position: absolute;
+  filter: blur(30px);
+  opacity: 0.5;
+  animation: float 12s ease-in-out infinite;
+}
+.blob-1 {
+  width: 420px; height: 420px; top: -60px; left: -60px;
+  background: radial-gradient(circle at 30% 30%, #a5b4fc, transparent 60%),
+              radial-gradient(circle at 70% 70%, #f0abfc, transparent 60%);
+  animation-delay: 0s;
+}
+.blob-2 {
+  width: 360px; height: 360px; bottom: -80px; right: -80px;
+  background: radial-gradient(circle at 30% 70%, #fdba74, transparent 60%),
+              radial-gradient(circle at 70% 30%, #86efac, transparent 60%);
+  animation-delay: 1.2s;
+}
+.blob-3 {
+  width: 300px; height: 300px; top: 20%; right: 10%;
+  background: radial-gradient(circle at 50% 50%, #fda4af, transparent 60%);
+  animation-delay: 0.6s;
+}
+
+@keyframes float {
+  0%   { transform: translateY(0px) translateX(0px) scale(1); }
+  50%  { transform: translateY(-12px) translateX(6px) scale(1.02); }
+  100% { transform: translateY(0px) translateX(0px) scale(1); }
+}
+
+/* Slight card-lift on hover (for browsers without framer-motion) */
+.card-hover {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Keep contentEditable placeholder working (already present above) */
+/* ... your existing styles remain unchanged ... */
